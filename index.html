@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEUROPLAN — Rotinas para mentes neurodivergentes</title>
+  <meta name="description" content="Crie e organize rotinas previsíveis e acolhedoras para pessoas neurodivergentes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">N</div>
+        <span class="brand-name">NEUROPLAN</span>
+      </div>
+
+      <nav class="nav">
+        <a href="#" class="nav-item active"><span class="ico">🏠</span> Painel Inicial</a>
+        <a href="#" class="nav-item"><span class="ico">💜</span> Cuidados Especiais</a>
+        <a href="#" class="nav-item"><span class="ico">📅</span> Eventos Semanais</a>
+        <a href="#" class="nav-item"><span class="ico">📊</span> Relatórios</a>
+        <a href="#" class="nav-item"><span class="ico">⚙️</span> Configurações</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#" class="support">🛟 Suporte</a>
+        <div class="profile">
+          <div class="profile-label">MEU PERFIL</div>
+          <div class="profile-row">
+            <div class="profile-avatar">A</div>
+            <div>
+              <div class="profile-name">Ana Silva</div>
+              <div class="profile-meta">Foco: Organização</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="page-header">
+        <div>
+          <h1>Olá, Ana!</h1>
+          <p class="muted">Hoje é segunda-feira, 24 de março</p>
+        </div>
+        <button class="btn-primary">＋ Nova Tarefa</button>
+      </header>
+
+      <div class="grid">
+        <!-- Tasks -->
+        <section class="col-tasks">
+          <h2 class="section-title"><span class="dot"></span> Tarefas de Hoje</h2>
+
+          <div class="tasks">
+            <div class="task">
+              <div class="check checked"></div>
+              <div class="task-body">
+                <h3>Tomar medicação matinal</h3>
+                <p>08:00 • Com um copo d'água</p>
+              </div>
+              <span class="tag tag-health">SAÚDE</span>
+            </div>
+
+            <div class="task">
+              <div class="check"></div>
+              <div class="task-body">
+                <h3>Revisar e-mails de trabalho</h3>
+                <p>10:30 • 20 minutos de foco</p>
+              </div>
+              <span class="tag tag-work">TRABALHO</span>
+            </div>
+
+            <div class="task">
+              <div class="check"></div>
+              <div class="task-body">
+                <h3>Bloco de foco — design do app</h3>
+                <p>11:00 • 45 min sem notificações</p>
+              </div>
+              <span class="tag tag-work">TRABALHO</span>
+            </div>
+
+            <div class="task done">
+              <div class="check checked"></div>
+              <div class="task-body">
+                <h3 class="strike">Preparar almoço</h3>
+                <p>12:00 • Opção: Salada com frango</p>
+              </div>
+              <span class="tag tag-routine">ROTINA</span>
+            </div>
+
+            <div class="task">
+              <div class="check"></div>
+              <div class="task-body">
+                <h3>Pausa sensorial</h3>
+                <p>15:00 • Respiração 4-7-8</p>
+              </div>
+              <span class="tag tag-rest">DESCANSO</span>
+            </div>
+          </div>
+
+          <h2 class="section-title mt"><span class="dot"></span> Sua Semana</h2>
+          <div class="week">
+            <div class="day today"><span>SEG</span><strong>24</strong></div>
+            <div class="day"><span>TER</span><strong>25</strong></div>
+            <div class="day"><span>QUA</span><strong>26</strong></div>
+            <div class="day"><span>QUI</span><strong>27</strong></div>
+            <div class="day"><span>SEX</span><strong>28</strong></div>
+            <div class="day dim"><span>SÁB</span><strong>29</strong></div>
+            <div class="day dim"><span>DOM</span><strong>30</strong></div>
+          </div>
+        </section>
+
+        <!-- Side -->
+        <aside class="col-side">
+          <div class="card">
+            <div class="card-head">
+              <h3>Calendário</h3>
+              <div class="cal-nav">
+                <button>‹</button><button>›</button>
+              </div>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+
+          <div class="card focus">
+            <h3 class="focus-title">✨ Foco do Dia</h3>
+            <div class="focus-row">
+              <div class="focus-icon">🎯</div>
+              <div>
+                <div class="focus-label">OBJETIVO PRINCIPAL</div>
+                <div class="focus-text">Concluir projeto de design</div>
+              </div>
+            </div>
+            <div class="progress"><div class="progress-bar"></div></div>
+            <p class="focus-quote">"Passos pequenos levam a grandes conquistas."</p>
+          </div>
+
+          <div class="calm">
+            <div>
+              <div class="calm-title">Modo Calmo</div>
+              <div class="calm-sub">Reduz estímulos visuais</div>
+            </div>
+            <div class="toggle on"><div class="toggle-knob"></div></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Render mini calendar
+    const days = ['D','S','T','Q','Q','S','S'];
+    const grid = document.getElementById('calGrid');
+    days.forEach(d => {
+      const el = document.createElement('span');
+      el.className = 'cal-dow';
+      el.textContent = d;
+      grid.appendChild(el);
+    });
+    for (let n = 1; n <= 31; n++) {
+      const el = document.createElement('span');
+      el.className = 'cal-day';
+      if (n === 24) el.classList.add('today');
+      if (n === 18 || n === 27) el.classList.add('mark');
+      el.textContent = n;
+      grid.appendChild(el);
+    }
+  </script>
+</body>
+</html>
